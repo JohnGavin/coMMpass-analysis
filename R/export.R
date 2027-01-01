@@ -64,7 +64,7 @@ export_h5ad <- function(se, output_path, assay_name = NULL) {
     rowData = SummarizedExperiment::rowData(se),
     colData = SummarizedExperiment::colData(se)
   )
-  adata <- anndataR::as_AnnData(sce, x = assay_name)
+  adata <- anndataR::as_AnnData(sce, x_mapping = assay_name)
   anndataR::write_h5ad(adata, output_path)
 
   logger::log_info(
